@@ -1,0 +1,13 @@
+$ python3 sync.py tests/bad-vlan-4095.yaml --dry-run
+INVALID: tests/bad-vlan-4095.yaml does not match the model, nothing was sent to the API
+libyang err : Unsatisfied range - value "4095" is out of the allowed range. (/wic2005-intent:vlans/vlan/id) (line 10)
+libyang err : List instance is missing its key "id". (/wic2005-intent:vlans/vlan) (line 12)
+libyang err : Too few "vlan" instances. (/wic2005-intent:vlans/vlan[id='60'])
+exit code: 1
+
+$ env -u LAB_USERNAME -u LAB_PASSWORD python3 sync.py tests/bad-vlan-4095.yaml --dry-run
+INVALID: tests/bad-vlan-4095.yaml does not match the model, nothing was sent to the API
+libyang err : Unsatisfied range - value "4095" is out of the allowed range. (/wic2005-intent:vlans/vlan/id) (line 10)
+libyang err : List instance is missing its key "id". (/wic2005-intent:vlans/vlan) (line 12)
+libyang err : Too few "vlan" instances. (/wic2005-intent:vlans/vlan[id='60'])
+exit code: 1
