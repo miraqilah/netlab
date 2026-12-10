@@ -11,6 +11,11 @@ module wic2005-intent {
     "Intent for the lab API: VLANs and ACL entries on my own block
      10.80.0.0/16. Every rule of intent.yaml is enforced here.";
 
+  revision 2026-12-11 {
+    description
+      "Add optional log flag to ACL entries.";
+  }
+
   revision 2026-12-10 {
     description
       "Initial revision.";
@@ -108,6 +113,11 @@ module wic2005-intent {
         }
         default "any";
       }
+      leaf log {
+        type boolean;
+        description "Log matches of this entry.";
+      }
+
       leaf port {
         when "../protocol = 'tcp' or ../protocol = 'udp'";
         type inet:port-number {
