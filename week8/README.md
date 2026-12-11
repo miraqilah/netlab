@@ -14,7 +14,10 @@
 
 
     - **In Week 7's lab API, which data would be config false if it had a YANG model? Name three things.**
-        - [Name three from the output of the experiment.] For example: the `id` the server gives each ACL entry [confirm in the output]; the audit log (`/api/v1/lab/audit`, with `writes` and `items`), which the server fills and nobody sets; [a third thing from the ACL/VLAN JSON, such as a counter or status field]. I only send config (VLANs and ACL entries): the other fields are reported by the server, so they are state.
+        - The `id` of every ACL entry (1, 2, 3, ... in the API's reply): the server assigns it. My intent.yaml never contains one, and sync.py only uses it to delete an entry.
+        - The audit log (`/api/v1/lab/audit`: `writes`, and `items` with `seq`, `time`, `method`, `path`): the server fills it, no client sets it.
+        - VLAN 1 `default`: the API creates it itself, and sync.py never creates or deletes it, so it is system data and not part of my intent.
+    Only the VLANs (id, name) and the ACL fields action, src, dst, protocol, port and description are configuration: they are what sync.py sets.
 
 
     - **Week 7's API answered a bad VLAN with a 422. If the API validated against your model, what would that answer tell the client that it can't now?**  
